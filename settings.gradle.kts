@@ -22,6 +22,7 @@ include("test-suite")
 include("test-suite-groovy")
 include("test-suite-kotlin")
 include("test-suite-python")
+include("test-suite-scala")
 
 val micronautVersion = providers.gradleProperty("micronautVersion")
 

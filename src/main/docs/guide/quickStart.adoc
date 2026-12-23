@@ -2,6 +2,20 @@ To use this module add the following annotation processor:
 
 dependency:io.micronaut.guice:micronaut-guice-processor[scope="annotationProcessor"]
 
+[.lang-scala]
+--
+For Scala, set up the Micronaut compiler plugin as described in the https://micronaut-projects.github.io/micronaut-scala/1.0.0-M3/guide/#buildTools[Micronaut Scala guide]. The plugin loads processors from the compile classpath instead of from an annotation processor path, so add the processor there. In Gradle:
+
+[source,groovy,subs="attributes+"]
+----
+dependencies {
+    scalaCompilerPlugins "io.micronaut.scala:micronaut-inject-scala_3.9.0:1.0.0-M3" // <1>
+    compileOnly "io.micronaut.guice:micronaut-guice-processor:{version}"
+}
+----
+<1> The compiler plugin. The suffix of its name is the full Scala version of the application.
+--
+
 Then add the `micronaut-guice` module:
 
 dependency:io.micronaut.guice:micronaut-guice[scope="compile"]
