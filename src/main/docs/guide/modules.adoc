@@ -12,6 +12,9 @@ snippet::io.micronaut.guice.doc.examples.bindings.annotations.CreditCardProcesso
 [.lang-python]
 NOTE: A Python module implements the `com.google.inject.Module` interface and binds through the `Binder` passed to `configure`, rather than extending `AbstractModule` and using its inherited `bind(...)`. The bound types and the binding annotations are the Python classes and annotation functions themselves.
 
+[.lang-typescript]
+NOTE: `bind(...)` takes a class, and an interface of TypeScript does not exist at runtime. Declare the type that you bind as an abstract class: `CreditCardProcessor` is one here.
+
 You can declare:
 
 .Using `@Guice` annotation

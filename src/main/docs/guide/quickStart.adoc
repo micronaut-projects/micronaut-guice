@@ -2,6 +2,9 @@ To use this module add the following annotation processor:
 
 dependency:io.micronaut.guice:micronaut-guice-processor[scope="annotationProcessor"]
 
+[.lang-typescript]
+NOTE: For TypeScript, put `micronaut-guice-processor` on the classpath of the TypeScript compile tool instead, see https://docs.micronaut.io/latest/guide/#tsBuilding[Building an Application].
+
 Then add the `micronaut-guice` module:
 
 dependency:io.micronaut.guice:micronaut-guice[scope="compile"]
