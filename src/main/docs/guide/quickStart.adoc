@@ -2,7 +2,7 @@ To use this module add the following annotation processor:
 
 dependency:io.micronaut.guice:micronaut-guice-processor[scope="annotationProcessor"]
 
-[.lang-scala]
+[.multi-language-text.lang-scala]
 --
 For Scala, set up the Micronaut compiler plugin as described in the https://micronaut-projects.github.io/micronaut-scala/1.0.0-M3/guide/#buildTools[Micronaut Scala guide]. The plugin loads processors from the compile classpath instead of from an annotation processor path, so add the processor there. In Gradle:
 
