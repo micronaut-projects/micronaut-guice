@@ -18,6 +18,9 @@ dependencies {
 NOTE: When the processor is a Gradle project instead of a published module, for example in a composite build, Gradle can put its classes directory on the compile classpath, without the `META-INF/services` files that the compiler plugin reads. In that case, request its JAR as the https://github.com/micronaut-projects/micronaut-guice/blob/HEAD/test-suite-scala/build.gradle.kts[Scala test suite of Micronaut Guice] does with the `Usage` and `LibraryElements` attributes of the compile classpath.
 --
 
+[.lang-typescript]
+NOTE: For TypeScript, put `micronaut-guice-processor` on the classpath of the TypeScript compile tool instead, see https://docs.micronaut.io/latest/guide/#tsBuilding[Building an Application].
+
 Then add the `micronaut-guice` module:
 
 dependency:io.micronaut.guice:micronaut-guice[scope="compile"]

@@ -23,10 +23,13 @@ include("test-suite-groovy")
 include("test-suite-kotlin")
 include("test-suite-python")
 include("test-suite-scala")
+include("test-suite-typescript")
 
 val micronautVersion = providers.gradleProperty("micronautVersion")
 
 configure<io.micronaut.build.MicronautBuildSettingsExtension> {
     useStandardizedProjectNames.set(true)
     importMicronautCatalog()
+    // until Micronaut Core 5.4.0 is released
+    requiresDevelopmentVersion("micronaut-core", "claude/typescript-spike-tsc-api")
 }
