@@ -241,6 +241,41 @@ build = [
 </div>
 </p>
 </div>
+<div class="openblock multi-language-text lang-scala">
+<div class="content">
+<div class="paragraph">
+<p>For Scala, set up the Micronaut compiler plugin as described in the <a href="https://micronaut-projects.github.io/micronaut-scala/1.0.0-M3/guide/#buildTools">Micronaut Scala guide</a>. The plugin loads processors from the compile classpath instead of from an annotation processor path, so add the processor there. In Gradle:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">dependencies {
+    scalaCompilerPlugins "io.micronaut.scala:micronaut-inject-scala_3.9.0:1.0.0-M3" <i class="conum" data-value="1"></i><b>(1)</b>
+    compileOnly "io.micronaut.guice:micronaut-guice-processor:2.3.0-SNAPSHOT"
+}</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The compiler plugin. The suffix of its name is the full Scala version of the application.</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+When the processor is a Gradle project instead of a published module, for example in a composite build, Gradle can put its classes directory on the compile classpath, without the <code>META-INF/services</code> files that the compiler plugin reads. In that case, request its JAR as the <a href="https://github.com/micronaut-projects/micronaut-guice/blob/HEAD/test-suite-scala/build.gradle.kts">Scala test suite of Micronaut Guice</a> does with the <code>Usage</code> and <code>LibraryElements</code> attributes of the compile classpath.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
 <div class="paragraph">
 <p>Then add the <code>micronaut-guice</code> module:</p>
 </div>
@@ -393,6 +428,26 @@ final class CreditCardProcessorModule extends AbstractModule {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Importing a Guice Module</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import com.google.inject.{AbstractModule, Provides}
+
+class CreditCardProcessorModule extends AbstractModule:
+
+  override protected def configure(): Unit =
+    // This uses the optional `annotatedWith` clause in the `bind()` statement
+    bind(classOf[CreditCardProcessor])
+      .annotatedWith(classOf[PayPal])
+      .to(classOf[PayPalCreditCardProcessor])
+
+  // This uses binding annotation with a @Provides method
+  @Provides
+  @GoogleCheckout
+  def provideCheckoutProcessor(processor: CheckoutCreditCardProcessor): CreditCardProcessor =
+    processor</code></pre>
+</div>
+</div>
 <div class="admonitionblock note lang-python">
 <table>
 <tr>
@@ -404,6 +459,22 @@ A Python module implements the <code>com.google.inject.Module</code> interface a
 </td>
 </tr>
 </table>
+</div>
+<div class="openblock multi-language-text lang-scala">
+<div class="content">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<code>annotatedWith</code> only accepts Java annotation types, and an annotation class written in Scala is not one. Write binding annotations, such as <code>@PayPal</code> and <code>@GoogleCheckout</code>, in Java. In Gradle, put them in <code>src/main/java</code>, which is compiled before the Scala sources.
+</td>
+</tr>
+</table>
+</div>
+</div>
 </div>
 <div class="paragraph">
 <p>You can declare:</p>
@@ -470,6 +541,21 @@ class Application {
         Micronaut.run(Application, args)
     }
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title">Using <code>@Guice</code> annotation</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.guice.annotation.Guice
+import io.micronaut.runtime.Micronaut
+
+@Guice(modules = Array(classOf[CreditCardProcessorModule])) // <b class="conum">(1)</b>
+class Application
+
+object Application:
+
+  def main(args: Array[String]): Unit =
+    Micronaut.run(classOf[Application], args*)</code></pre>
 </div>
 </div>
 <div class="colist arabic">
@@ -542,6 +628,14 @@ If you want the modules only imported for a particular environment (like <code>T
 <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">@Guice(
     modules = CreditCardProcessorModule,
     classes = PayPalCreditCardProcessor
+)</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">@Guice(
+  modules = Array(classOf[CreditCardProcessorModule]),
+  classes = Array(classOf[PayPalCreditCardProcessor])
 )</code></pre>
 </div>
 </div>
