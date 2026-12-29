@@ -17,6 +17,9 @@ NOTE: A Python module implements the `com.google.inject.Module` interface and bi
 NOTE: `annotatedWith` only accepts Java annotation types, and an annotation class written in Scala is not one. Write binding annotations, such as `@PayPal` and `@GoogleCheckout`, in Java. In Gradle, put them in `src/main/java`, which is compiled before the Scala sources.
 --
 
+[.lang-typescript]
+NOTE: `bind(...)` takes a class, and an interface of TypeScript does not exist at runtime. Declare the type that you bind as an abstract class: `CreditCardProcessor` is one here.
+
 You can declare:
 
 .Using `@Guice` annotation
